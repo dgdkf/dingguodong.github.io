@@ -1,1 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>丁国栋 - 拟态中间件负责人</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#60a5fa',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-gradient {
+                background: linear-gradient(135deg, #1e40af, #3b82f6);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #1e40af, #3b82f6);
+            }
+            .card-shadow {
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border: 4px solid #f8fafc;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #1e40af, #3b82f6, #60a5fa);
+        }
+        
+        .skill-bar {
+            background: linear-gradient(90deg, #1e40af 0%, #3b82f6 100%);
+            height: 8px;
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+        
+        .print-friendly {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 print-friendly">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-primary rounded-full flex items-center justify-center">
+                        <i class="fa fa-bullseye text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gradient">丁国栋</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link text-gray-600 hover:text-primary transition-colors">关于我</a>
+                    <a href="#experience" class="nav-link text-gray-600 hover:text-primary transition-colors">工作经历</a>
+                    <a href="#education" class="nav-link text-gray-600 hover:text-primary transition-colors">教育背景</a>
+                    <a href="#skills" class="nav-link text-gray-600 hover:text-primary transition-colors">技能专长</a>
+                </div>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fa fa-bars text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#about" class="block py-2 text-gray-600 hover:text-primary">关于我</a>
+                <a href="#experience" class="block py-2 text-gray-600 hover:text-primary">工作经历</a>
+                <a href="#education" class="block py-2 text-gray-600 hover:text-primary">教育背景</a>
+                <a href="#skills" class="block py-2 text-gray-600 hover:text-primary">技能专长</a>
+            </div>
+        </div>
+    </nav>
 
+    <!-- 主要内容 -->
+    <main class="pt-16">
+        <!-- 头部区域 -->
+        <section class="bg-gradient-primary text-white py-20 relative overflow-hidden">
+            <!-- 背景装饰 -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-10 left-10 w-32 h-32 border-4 border-white rounded-full animate-float"></div>
+                <div class="absolute bottom-10 right-10 w-24 h-24 border-4 border-white rounded-full animate-float" style="animation-delay: 1s;"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 border-4 border-white rounded-full animate-float" style="animation-delay: 2s;"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center animate-fade-in">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">丁国栋</h1>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90">拟态中间件负责人 | 嵌入式系统专家</p>
+                    <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8 text-lg">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa fa-phone"></i>
+                            <span>16603821145</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa fa-envelope"></i>
+                            <span>270180272@qq.com</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa fa-graduation-cap"></i>
+                            <span>硕士学历</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于我 -->
+        <section id="about" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-slide-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4">关于我</h2>
+                    <div class="w-24 h-1 bg-gradient-primary mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-up" style="animation-delay: 0.2s;">
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl card-shadow hover-lift">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">自我评价</h3>
+                            <div class="space-y-4 text-gray-700 leading-relaxed">
+                                <p class="flex items-start space-x-3">
+                                    <i class="fa fa-check-circle text-primary mt-1"></i>
+                                    <span>具有强烈的自学和钻研能力，对工作及相关技术领域保持持续学习精神</span>
+                                </p>
+                                <p class="flex items-start space-x-3">
+                                    <i class="fa fa-check-circle text-primary mt-1"></i>
+                                    <span>在实际项目应用中，除成功解决现有需求外，还能提供创新性实现方案</span>
+                                </p>
+                                <p class="flex items-start space-x-3">
+                                    <i class="fa fa-check-circle text-primary mt-1"></i>
+                                    <span>拥有项目及产品研发管理经验，熟悉项目开展和产品研发全流程</span>
+                                </p>
+                                <p class="flex items-start space-x-3">
+                                    <i class="fa fa-check-circle text-primary mt-1"></i>
+                                    <span>工作踏实，责任心强，具备良好的抗压能力，确保项目按时高质量交付</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="animate-slide-up" style="animation-delay: 0.4s;">
+                        <div class="bg-white p-8 rounded-2xl card-shadow hover-lift border border-gray-100">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">核心优势</h3>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center p-4 bg-blue-50 rounded-xl">
+                                    <div class="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fa fa-code text-white"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800 mb-2">嵌入式开发</h4>
+                                    <p class="text-sm text-gray-600">7+年专业经验</p>
+                                </div>
+                                <div class="text-center p-4 bg-blue-50 rounded-xl">
+                                    <div class="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fa fa-cogs text-white"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800 mb-2">系统架构</h4>
+                                    <p class="text-sm text-gray-600">精通Linux系统</p>
+                                </div>
+                                <div class="text-center p-4 bg-blue-50 rounded-xl">
+                                    <div class="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fa fa-shield text-white"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800 mb-2">拟态技术</h4>
+                                    <p class="text-sm text-gray-600">中间件专家</p>
+                                </div>
+                                <div class="text-center p-4 bg-blue-50 rounded-xl">
+                                    <div class="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <i class="fa fa-users text-white"></i>
+                                    </div>
+                                    <h4 class="font-semibold text-gray-800 mb-2">团队管理</h4>
+                                    <p class="text-sm text-gray-600">项目负责人</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工作经历 -->
+        <section id="experience" class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-slide-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4">工作经历</h2>
+                    <div class="w-24 h-1 bg-gradient-primary mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="relative timeline pl-12 animate-slide-up">
+                    <!-- 嵩山实验室 -->
+                    <div class="mb-12 relative timeline-item">
+                        <div class="bg-white p-8 rounded-2xl card-shadow hover-lift">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">嵩山实验室</h3>
+                                    <p class="text-xl font-semibold text-primary mb-1">拟态中间件负责人</p>
+                                    <p class="text-gray-600">2022.09.19 - 至今</p>
+                                </div>
+                                <div class="mt-4 md:mt-0 px-4 py-2 bg-blue-100 text-primary rounded-full text-sm font-medium">
+                                    现任
+                                </div>
+                            </div>
+                            <div class="space-y-4 text-gray-700">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>完成WebSocket拟态代理研发，支撑某所项目拟态改造的实施</span>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>负责国家电网河南电力分公司拟态改造项目，包括前期对接、总体技术方案编写和项目实施推进</span>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>负责拟态中间件产品研发，完成产品设计调研，提出基于训练学习的拟态裁决策略，带领项目组成员实施产品研发</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 河南信大网御科技 -->
+                    <div class="mb-12 relative timeline-item">
+                        <div class="bg-white p-8 rounded-2xl card-shadow hover-lift">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">河南信大网御科技有限公司</h3>
+                                    <p class="text-xl font-semibold text-primary mb-1">C开发工程师</p>
+                                    <p class="text-gray-600">2021.3 - 2022.09.18</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4 text-gray-700">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>完成基于NGINX的邮件代理系统的拟态方案制定及系统实现，负责前期方案制定和基于SMTP和POP3的收发邮件拟态化基础功能实现</span>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>基于NGINX的HTTP/HTTP2拟态2.0基础版本开发实现HTTP拟态，解决先到先裁理论下复杂包体接收过程中的遗留问题，支撑第四届强网比赛</span>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>提出并实现"分段"式裁决，提高处理包体的效率，完成鹤壁试点项目拟态代理及系统级括号的研发及系统联调</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 中讯邮电设计院 -->
+                    <div class="mb-12 relative timeline-item">
+                        <div class="bg-white p-8 rounded-2xl card-shadow hover-lift">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">中讯邮电设计院</h3>
+                                    <p class="text-xl font-semibold text-primary mb-1">嵌入式工程师</p>
+                                    <p class="text-gray-600">2018.6 - 2021.3</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4 text-gray-700">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>开发智能语音传输系统，通信协议为Websocket，担任采集端架构设计、软件设计及与平台对接，成功实现实时语音的采集、传输、存储任务</span>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>开发两代高精度直流表，用于机房监测直流电，担任核心开发角色，从硬件架构到软件架构设计，到软件算法编写及系统与云平台对接</span>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>开发4G网关传输系统，设计实现兼容机房内不同厂商设备的通信协议，制定标准协议实现本地设备数据到后台的上传及远程控制</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 郑州诺科精密科技 -->
+                    <div class="relative timeline-item">
+                        <div class="bg-white p-8 rounded-2xl card-shadow hover-lift">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">郑州诺科精密科技有限公司</h3>
+                                    <p class="text-xl font-semibold text-primary mb-1">嵌入式工程师</p>
+                                    <p class="text-gray-600">2015.4 - 2018.6</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4 text-gray-700">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>开发基于Stm32系列芯片的低功耗巡更器，项目安装在某单位运行，实现监控定时打卡功能</span>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa fa-star text-primary mt-1"></i>
+                                    <span>利用软件方案解决低功耗运行问题，帮助硬件成功定位到功耗瓶颈，确保设备稳定运行</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教育背景 -->
+        <section id="education" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-slide-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4">教育背景</h2>
+                    <div class="w-24 h-1 bg-gradient-primary mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- 硕士 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl card-shadow hover-lift animate-slide-up">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-graduation-cap text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800">武汉轻工大学</h3>
+                                <p class="text-primary font-semibold">机械电子工程 | 硕士</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa fa-calendar text-primary"></i>
+                                <span>2011.9 - 2014.9</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fa fa-map-marker text-primary"></i>
+                                <span>湖北省武汉市</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 本科 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl card-shadow hover-lift animate-slide-up" style="animation-delay: 0.2s;">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-university text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800">中原工学院</h3>
+                                <p class="text-primary font-semibold">通信工程 | 本科</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-gray-700">
+                            <div class="flex items-center space-x-3">
+                                <i class="fa fa-calendar text-primary"></i>
+                                <span>2007.9 - 2011.7</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fa fa-map-marker text-primary"></i>
+                                <span>河南省郑州市</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能专长 -->
+        <section id="skills" class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-slide-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4">技能专长</h2>
+                    <div class="w-24 h-1 bg-gradient-primary mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- 技术技能 -->
+                    <div class="space-y-8">
+                        <div class="animate-slide-up">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                                <i class="fa fa-code text-primary mr-3"></i>
+                                技术技能
+                            </h3>
+                            
+                            <!-- 编程语言 -->
+                            <div class="mb-6">
+                                <h4 class="text-lg font-semibold text-gray-700 mb-3">编程语言</h4>
+                                <div class="space-y-3">
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-600">C语言</span>
+                                            <span class="text-primary font-semibold">精通</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="skill-bar w-96"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-600">Golang</span>
+                                            <span class="text-primary font-semibold">熟练</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="skill-bar w-80"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-600">Python</span>
+                                            <span class="text-primary font-semibold">良好</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="skill-bar w-64"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-600">Lua</span>
+                                            <span class="text-primary font-semibold">了解</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="skill-bar w-48"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 通信协议 -->
+                            <div class="mb-6">
+                                <h4 class="text-lg font-semibold text-gray-700 mb-3">通信协议</h4>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">SPI</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">IIC</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">串口</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">485/232</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">Can总线</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">Modbus</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">Websocket</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">MQTT</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">HTTP/HTTPS</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">TCP/IP</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">SMTP</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-primary rounded-full text-sm">IMAP/POP3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 系统开发 -->
+                    <div class="space-y-8">
+                        <div class="animate-slide-up" style="animation-delay: 0.2s;">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                                <i class="fa fa-cogs text-primary mr-3"></i>
+                                系统开发
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-xl card-shadow">
+                                    <h4 class="font-semibold text-gray-800 mb-2">嵌入式系统</h4>
+                                    <p class="text-gray-600 text-sm">熟悉嵌入式系统开发，Linux系统开发，对Nginx源码有较深理解</p>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-xl card-shadow">
+                                    <h4 class="font-semibold text-gray-800 mb-2">并发编程</h4>
+                                    <p class="text-gray-600 text-sm">熟悉多线程，多进程，内存池技术，反应堆，同步、异步事件机制</p>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-xl card-shadow">
+                                    <h4 class="font-semibold text-gray-800 mb-2">云原生技术</h4>
+                                    <p class="text-gray-600 text-sm">了解docker及k8s，熟悉k8s中常用组件service，ingress，deployment等</p>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded-xl card-shadow">
+                                    <h4 class="font-semibold text-gray-800 mb-2">数据库与缓存</h4>
+                                    <p class="text-gray-600 text-sm">熟悉使用Redis，Mysql，MQ，云原生组件promethues，grafana，loki等</p>
+                                </div>
+                            </div>
+
+                            <!-- 英语能力 -->
+                            <div class="mt-8">
+                                <h4 class="text-lg font-semibold text-gray-700 mb-3">英语能力</h4>
+                                <div class="bg-white p-4 rounded-xl card-shadow">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-gray-600">CET4 & CET6</span>
+                                        <span class="text-primary font-semibold">已通过</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">良好的听说读写能力，能阅读技术类文档资料</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center">
+                        <i class="fa fa-bullseye text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold">丁国栋</span>
+                </div>
+                <p class="text-gray-400 mb-6">拟态中间件负责人 | 嵌入式系统专家</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-phone text-primary"></i>
+                        <span>16603821145</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-envelope text-primary"></i>
+                        <span>270180272@qq.com</span>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-400 text-sm">© 2024 丁国栋. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-primary text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 移动端菜单切换
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white/95', 'shadow-lg');
+                backToTop.classList.remove('opacity-0', 'invisible');
+            } else {
+                navbar.classList.remove('bg-white/95', 'shadow-lg');
+                backToTop.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        // 返回顶部
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 技能条动画
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-bar');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+        }
+
+        // 观察者API实现滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // 如果是技能部分，触发技能条动画
+                    if (entry.target.id === 'skills') {
+                        animateSkillBars();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有需要动画的元素
+        document.querySelectorAll('.animate-slide-up').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // 打印友好设置
+        window.addEventListener('beforeprint', function() {
+            document.body.classList.add('printing');
+        });
+
+        window.addEventListener('afterprint', function() {
+            document.body.classList.remove('printing');
+        });
+
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置技能条宽度
+            const skillLevels = {
+                'C语言': '95%',
+                'Golang': '80%',
+                'Python': '65%',
+                'Lua': '50%'
+            };
+
+            document.querySelectorAll('.skill-bar').forEach((bar, index) => {
+                const widths = ['95%', '80%', '65%', '50%'];
+                bar.style.width = widths[index];
+            });
+
+            // 初始化动画
+            setTimeout(() => {
+                document.querySelector('.animate-fade-in').style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
